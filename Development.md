@@ -65,6 +65,28 @@
     4. Код-ревью
     5. Rebase and merge
     
+#### Оформление коммитов
+
+Можно почитать [здесь](https://cbea.ms/git-commit/) о том, как и зачем оформлять.
+
+Если вкратце, текстовое сообщение к коммиту должно выглядеть примерно так:
+```
+#<issue-number> [Issue headline | Your own short (<50 symbols) description]
+
+[Long problem details description and the core ideas of your solution]
+```
+
+Где `issue-number` и `Issue headline` -- номер и описание таски, оформленной в GitHub.Issues.
+Заметим, что, по сравнению со статьёй, у нас ссылка на таску выносится в начало первой строчки коммита.
+
+Например,
+```
+#23 Set up logging via easylogging
+
+- move out easylogging to lib directory
+- refactor easylogging, gtest includes
+- fix std::cout >> logging migration in fdmine
+```
 
 ### Полезные ссылки
 
