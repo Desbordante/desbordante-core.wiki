@@ -47,7 +47,7 @@
     ```
     ... do stuff ...
     git add <done stuff>
-    git commit -m “Message about stuff”
+    git commit
     git push origin <new_feature>
     ```
 
@@ -68,25 +68,43 @@
 #### Оформление коммитов
 
 Можно почитать [здесь](https://cbea.ms/git-commit/) о том, как и зачем оформлять.
+Самое важное:
+ - Название коммита от его тела отделяется пустой строкой;
+ - В названии коммита должно быть около 50 символов или меньше;
+ - Название коммита пишется с большой буквы;
+ - Название коммита не должно заканчиваться точкой;
+ - Название коммита пишется в повелительном наклонении (imperative mood);
+ - В теле коммита строчки должны быть длиной не более 72 символов;
+ - В теле коммита необходимо описать какие и зачем были сделаны изменения, а не как.
 
-Если вкратце, текстовое сообщение к коммиту должно выглядеть примерно так:
+То есть, текстовое сообщение к коммиту должно выглядеть примерно так:
 ```
-#<issue-number> [Issue headline | Your own short (<50 symbols) description]
+Summarize changes in around 50 characters or less
 
-[Long problem details description and the core ideas of your solution]
+Explain the problem that this commit is solving. Focus on why you
+are making this change as opposed to how (the code explains that).
+Are there side effects or other unintuitive consequences of this
+change? Here's the place to explain them.
+Also you can put references to issues here if needed like this:
+'Solves #1'.   
 ```
 
-Где `issue-number` и `Issue headline` -- номер и описание таски, оформленной в GitHub.Issues.
-Заметим, что, по сравнению со статьёй, у нас ссылка на таску выносится в начало первой строчки коммита.
+Особое внимание стоит обратить на то, что в теле коммита нужно делать упор на то какие и зачем были сделаны изменения, а не как ([пункт 7](https://cbea.ms/git-commit/#why-not-how)). При этом тело коммита само по себе не обязательно, его можно опустить, если изменения и их цель очевидна из названия.
 
-Например,
+Пример оформления коммита:
 ```
-#23 Set up logging via easylogging
+Add lock to FDAlgorithm::registerFD 
 
-- move out easylogging to lib directory
-- refactor easylogging, gtest includes
-- fix std::cout >> logging migration in fdmine
+Each algorithm that supports parallelism (for now it is basically all
+algorithms) has its own overrided thread-safe registerFD. To avoid such
+code duplication add mutex to FDAlgorithm and lock it in registerFD.
+This approach may slow down single-threaded algorithms a bit, but I
+believe fd registration is not a bottleneck, so it won't be noticeable.
 ```
+
+#### Оформление пул-реквестов
+
+Оформление пул-реквестов похоже на оформление коммитов. В названии пул-реквеста необходимо кратко описать выжимку из того, что делают коммиты в нем. В описании нужно написать более подробно какие изменения принятый пул-реквест привнесет. Также следует использовать [issues linking](https://docs.github.com/en/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue) для issues, которые данный пул-реквест исправляет. Либо, если таких нет, то стоит описать, какую проблему пул-реквест решает (то есть *зачем* он был сделан).  
 
 ### Полезные ссылки
 
