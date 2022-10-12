@@ -123,7 +123,7 @@ believe fd registration is not a bottleneck, so it won't be noticeable.
 * Табы по 4 (влияет на форматирование `switch-case` и отступы для модификаторов доступа, смотри `.clang-format`);
 * Расширение у С++ файлов cpp (вместо cc);
 * Разрешено `#pragma once` вместо стандартных include guards;
-* Файлы именуются используя PascalCase;
+* Файлы и директории именуются используя snake_case;
 * Порядок секций модификаторов доступа в определении класса:
   `private`, `protected`, `public`;
 * Наверняка много чего еще... _(WIP)_
