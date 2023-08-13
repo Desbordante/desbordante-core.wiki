@@ -85,8 +85,6 @@ Explain the problem that this commit is solving. Focus on why you
 are making this change as opposed to how (the code explains that).
 Are there side effects or other unintuitive consequences of this
 change? Here's the place to explain them.
-Also you can put references to issues here if needed like this:
-'Solves #1'.   
 ```
 
 Особое внимание стоит обратить на то, что в теле коммита нужно делать упор на то какие и зачем были сделаны изменения, а не как ([пункт 7](https://cbea.ms/git-commit/#why-not-how)). При этом тело коммита само по себе не обязательно, его можно опустить, если изменения и их цель очевидна из названия.
