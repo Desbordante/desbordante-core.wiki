@@ -46,10 +46,9 @@ export CXX=clang++
 export CXXFLAGS="-stdlib=libc++"
 # libc++ is fully compatible with GCC's ABI, so you can omit the next line if you want to use libstdc++ ABI:
 export LDFLAGS="-lc++abi"
-export BOOST_ROOT="/usr/local/"
 ```
 Second command installs the latest version of LLVM (which includes Clang). For other installation options, see [LLVM packages page](https://apt.llvm.org/).
-The last 5 lines set Clang as CMake compiler in your terminal session and set directory where Boost libraries are located.
+The last 4 lines set Clang as CMake compiler in your terminal session and set all needed libraries.
 You can also add them to the end of `~/.profile` to set this by default in all sessions.
 
 ## macOS dependencies installation
