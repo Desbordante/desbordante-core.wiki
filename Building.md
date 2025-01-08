@@ -20,24 +20,18 @@ You can find build instructions for GCC on Ubuntu in [README.md](https://github.
 
 ### Clang
 
-Firstly, you'll need to build Boost with Clang, as packaged versions, distributed by package managers, are built with GCC and have different ABI.
-1) Download an official Boost distribuition from [SourceForge](https://sourceforge.net/projects/boost/files/boost/1.86.0/)
-2) Unpack downloaded archive and navigate into unpacked folder:
+1) Firstly, you'll need to build Boost with Clang, as packaged versions, distributed by package managers, are built with GCC and have different ABI. To do this, execute the following commands:
 ```sh
-tar --bzip2 -xf boost_1_86_0.tar.bz2
+curl https://archives.boost.io/release/1.86.0/source/boost_1_86_0.tar.bz2 --output "boost_1_86_0.tar.bz2"
+tar xvjf boost_1_86_0.tar.bz2 && rm boost_1_86_0.tar.bz2
 cd boost_1_86_0
-```
-3) Compile Boost:
+``
+2) Compile and install Boost:
 ```sh
 ./bootstrap.sh
-./b2 toolset=clang cxxflags="-stdlib=libc++" linkflags="-stdlib=libc++"
+sudo ./b2 install -a toolset=clang cxxflags="-stdlib=libc++" linkflags="-stdlib=libc++"
 ```
-4) Install Boost:
-```sh
-sudo ./b2 install
-```
-
-Run the following commands:
+3) Run the following commands:
 ```sh
 sudo apt install cmake git-lfs
 bash -c "$(wget -O - https://apt.llvm.org/llvm.sh)"
@@ -130,12 +124,12 @@ Navigate to the unpacked Boost directory in the terminal and run the following c
 ```sh
 ./bootstrap.sh
 echo "using darwin : : $(brew --prefix llvm@17)/bin/clang++ ;" > user-config.jam
-./b2 --user-config=user-config.jam cxxflags="-std=c++11 -I$(brew --prefix llvm@17)/include" \
- linkflags="-L$(brew --prefix llvm@17)/lib/c++ -L$(brew --prefix llvm@17)/lib/unwind -lunwind"
-./b2 install --layout=versioned
+sudo ./b2 install -a --prefix=/usr/local --user-config=user-config.jam \
+ cxxflags="-std=c++11 -I$(brew --prefix llvm@17)/include" \
+ linkflags="-L$(brew --prefix llvm@17)/lib/c++"
 export BOOST_ROOT=/usr/local # export Boost_ROOT=/usr/local for CMake 3.26 and below.
 ```
-You can also add the last export with current path to `~/.zprofile` or `~/.bash_profile` to set this boost path by default.
+You can also add the last export to `~/.zprofile` or `~/.bash_profile` to set this boost path by default.
 
 Before building the project you must set locally or in the above-mentioned dotfiles the following CMake environment variables:
 ```sh
