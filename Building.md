@@ -25,7 +25,7 @@ You can find build instructions for GCC on Ubuntu in [README.md](https://github.
 curl https://archives.boost.io/release/1.86.0/source/boost_1_86_0.tar.bz2 --output "boost_1_86_0.tar.bz2"
 tar xvjf boost_1_86_0.tar.bz2 && rm boost_1_86_0.tar.bz2
 cd boost_1_86_0
-``
+```
 2) Compile and install Boost:
 ```sh
 ./bootstrap.sh
