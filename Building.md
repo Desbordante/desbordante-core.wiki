@@ -35,7 +35,6 @@ sudo ./b2 install -a toolset=clang cxxflags="-stdlib=libc++" linkflags="-stdlib=
 ```sh
 sudo apt install cmake git-lfs
 bash -c "$(wget -O - https://apt.llvm.org/llvm.sh)"
-export CC=clang
 export CXX=clang++
 export CXXFLAGS="-stdlib=libc++"
 # libc++ is fully compatible with GCC's ABI, so you can omit the next line if you want to use libstdc++ ABI:
@@ -93,7 +92,6 @@ You can also add the last export with current path to `~/.zprofile` or `~/.bash_
 
 Before building the project you must set locally or in the above-mentioned dotfiles the following CMake environment variables:
 ```sh
-export CC=gcc-14
 export CXX=g++-14
 export SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX14.sdk/
 export DYLD_LIBRARY_PATH=/usr/local/lib:${DYLD_LIBRARY_PATH}
@@ -133,7 +131,6 @@ You can also add the last export to `~/.zprofile` or `~/.bash_profile` to set th
 
 Before building the project you must set locally or in the above-mentioned dotfiles the following CMake environment variables:
 ```sh
-export CC=$(brew --prefix llvm@17)/bin/clang
 export CXX=$(brew --prefix llvm@17)/bin/clang++
 export CXXFLAGS="-I$(brew --prefix llvm@17)/include"
 export LDFLAGS="-L$(brew --prefix llvm@17)/lib/c++ -L$(brew --prefix llvm@17)/lib/unwind -lunwind"
