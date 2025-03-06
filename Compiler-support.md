@@ -33,9 +33,9 @@ foo(Complex{a, b});  // OK
 
 К расширениям языка относится, например, variable length array (который [не рекомендуется](https://github.com/Nekrolm/ubbook/blob/master/runtime/vla.md) использовать даже на GCC).
 
-Расширения стандартной библиотеки можно легко отличить от стандартных функций и классов -- их имена начинаются с подчёркивания (одного или двух).
+Расширения стандартной библиотеки легко отличить от стандартных функций и классов -- их имена начинаются с подчёркивания (одного или двух).
 Например, [SGI extensions](https://gcc.gnu.org/onlinedocs/libstdc++/manual/ext_containers.html) для `std::bitset`.
-Для двух из них -- `_Find_first` и `_Find_next` -- у нас уже есть кастомная реализация -- `FindFirst` и `FindNext` из файла `util/bitset_extensions.h` (ещё там есть несколько вспомогательных функций, использующих эти две).
+Чтобы их можно было использовать, у нас есть своя копия `std::bitset` из `libstdc++` -- в файле `src/core/model/types/bitset.h`.
 
 Также с двух подчёркиваний начинаются [feature-test macros](https://en.cppreference.com/w/cpp/feature_test).
 Их использовать **можно** (и очень желательно использовать именно их, а не `_GNUG_` и `__clang__`).
