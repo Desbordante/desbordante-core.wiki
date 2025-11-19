@@ -153,6 +153,7 @@ believe fd registration is not a bottleneck, so it won't be noticeable.
 **Неправильно:**
 ```cpp
 // Вызов std::to_string() и конкатенация выполняются всегда.
+// Возможно неопределённое поведение, если id содержит {}
 LOG_DEBUG("Error processing item " + std::to_string(id));
 ```
 
