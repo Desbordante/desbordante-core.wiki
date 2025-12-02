@@ -4,26 +4,6 @@
 Чтобы так продолжалось и дальше, нужно соблюдать несколько правил, описанных в этом документе.
 Также здесь собраны рекомендации по поиску проблем, связанных с особенностями различных компиляторов.
 
-## Aggregate initialization
-
-Apple Clang пока что не поддерживает parenthesized aggregate initialization (см. [List-initialization](https://en.cppreference.com/w/cpp/language/list_initialization)).
-Нужно использовать braced aggregate initialization.
-То есть, при инициализации простых структур нужно использовать фигурные скобки, а не круглые.
-
-Например,
-```c++
-struct Complex {
-    double re;
-    double im;
-};
-
-roots.emplace_back(a, b);  // error: parenthesized aggregate initialization (compiler says "no suitable constructor for Complex")
-roots.push_back({a, b});   // OK
-
-foo(Complex(a, b));  // error: the same
-foo(Complex{a, b});  // OK
-```
-
 ## GCC intrinsics
 
 ### Нестандартные расширения GCC
