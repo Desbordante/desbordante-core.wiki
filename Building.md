@@ -33,7 +33,7 @@ sudo ./b2 install -a toolset=clang cxxflags="-stdlib=libc++" linkflags="-stdlib=
 ```
 3) Run the following commands:
 ```sh
-sudo apt install cmake git-lfs
+sudo apt install cmake
 bash -c "$(wget -O - https://apt.llvm.org/llvm.sh)"
 export CXX=clang++
 export CXXFLAGS="-stdlib=libc++"
