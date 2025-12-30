@@ -11,23 +11,23 @@
 #### Как работаем
 
 1. Инициализация
-    1. Заходим в https://github.com/Mstrutov/Desbordante → нажимаем fork
+    1. Заходим в https://github.com/Desbordante/desbordante-core → нажимаем Fork
     2. Клонируем к себе на ПК, создаём новую ветку
         ```
-        git clone https://github.com/<Ваш ник>/Desbordante
-        git checkout -b <new_feature>
+        git clone https://github.com/<Ваш ник>/desbordante-core
+        git switch -c <new_feature>
         ```
        (Дальше с кодом можно делать что угодно, оригинальный репозиторий не будет затронут.
-       В любом случае, при попытке push в Mstrutov/Desbordante будет permission denied)
+       В любом случае, при попытке push в Desbordante/desbordante-core будет permission denied)
 
 2. Настроить fetch. Git на ПК не знает, что работает с форком — надо ему дать ссылку на оригинал.
     ```
-    git remote add upstream https://github.com/Mstrutov/Desbordante
+    git remote add upstream https://github.com/Desbordante/desbordante-core
     git remote -v
     ```
     Последней строчкой глазами проверили, что есть два внешних репозитория: оригинал (upstream) и форк (origin)
 
-3. Подтянуть изменения, если некий Программист успел своевременно поменять код в Mstrutov/Desbordante/main
+3. Подтянуть изменения, если некий Программист успел своевременно поменять код в Desbordante/desbordante-core/main
     ```
     git pull --rebase upstream main
     ```
@@ -55,11 +55,11 @@
     1. Ещё раз подтянуть изменения, чтобы не было проблем при создании Pull Request (PR).
     2. Идти контрибьютить в оригинальный репо:
         ```
-        Mstrutov/Desbordante 
+        Desbordante/desbordante-core
         → Pull requests
         → Create pull request
         → compare across forks 
-        → будем добавлять <ваш форк> - new_feature в Mstrutov/Desbordante - main.
+        → будем добавлять <ваш форк> - new_feature в Desbordante/desbordante-core - main.
         ```   
     3. Прохождение CI
     4. Код-ревью
