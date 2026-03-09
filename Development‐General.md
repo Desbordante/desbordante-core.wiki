@@ -268,3 +268,5 @@ LOG_INFO("Found optimal point: {}", p); // Выведет: Found optimal point: 
 Также это относится к типам исключений. За подробностями читайте https://gcc.gnu.org/wiki/Visibility#Problems_with_C.2B-.2B-_exceptions_.28please_read.21.29
 
 Добавьте этот тип опций в `py_to_any.cpp` и `opt_to_py.cpp`. Последнее при возможности, если не получается --- спрашивайте. Первое обязательно для того, чтобы работали опции из Python.
+
+Для истории, столкнулись и начали чинить тут: https://github.com/Desbordante/desbordante-core/pull/693
