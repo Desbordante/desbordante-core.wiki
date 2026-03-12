@@ -96,7 +96,7 @@ src
 ```
 
 Кроме того, надо отредактировать уже имеющиеся CMakeLists.txt:
-- Добавить awd в SUBDIRS вверху `src/core/algorithms/CMakeLists.txt` (это сделает вызов `add_subdirectory(awd)`)
+- Добавить awd в SUBDIRS вверху `src/core/algorithms/CMakeLists.txt` (чтобы было вызвано `add_subdirectory(awd)`)
 - Добавить некоторые таргеты в `src/core/algorithms/CMakeLists.txt`, `src/python_bindings/CMakeLists.txt`, `src/tests/unit/CMakeLists.txt` -- об этом чуть позже
 
 Почему именно такие типы таргетов?
