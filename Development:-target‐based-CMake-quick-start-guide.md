@@ -133,8 +133,6 @@ target_sources(
     ${NAME}
     # Здесь указываются только .cpp-файлы (за редким исключением, см. дальше)
     PRIVATE <Список исходников, через пробел>
-    # Эту строчку пишем как есть, она задаёт некоторые важные параметры
-    PUBLIC FILE_SET HEADERS BASE_DIRS "${PROJECT_SOURCE_DIR}/src"
 )
 # Линкуем зависимости:
 target_link_libraries(
@@ -176,7 +174,6 @@ desbordante_add_lib(NAME)
 target_sources(
     ${NAME}
     PRIVATE myner.cpp
-    PUBLIC FILE_SET HEADERS BASE_DIRS "${PROJECT_SOURCE_DIR}/src"
 )
 target_link_libraries(
     ${NAME}
