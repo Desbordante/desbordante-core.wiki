@@ -1,14 +1,14 @@
 # Build instructions
 
 Here are build instructions for different compilers.
-The following instructions were tested on Ubuntu 20.04+ LTS and macOS Sonoma 14.7+ (Apple Silicon).
+The following instructions were tested on Ubuntu 20.04+ LTS and macOS Sonoma 15.0+ (Apple Silicon).
 
 The following compilers are currently supported:
 - Linux:
   - GNU GCC, version 10+
   - LLVM Clang, version 16+
 - macOS:
-  - Apple Clang, version 15+
+  - Apple Clang, version 16+
   - GNU GCC, version 10+
   - LLVM CLang, version 16+
 
