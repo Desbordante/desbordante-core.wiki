@@ -126,7 +126,7 @@ All the methods described above return the option object itself and can thus be 
         .SetValueCheck(validate)
         .SetConditionalOpts({
             {condition1, {name2, name3, name4}},
-            {nullptr, {name3, name4}}}));
+            {{}, {name3, name4}}}));
 ```
 This is how all options are expected to be registered: construction and all methods called in-place, without using variables for intermediate results.
 
