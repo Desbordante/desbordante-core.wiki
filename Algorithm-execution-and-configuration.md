@@ -39,8 +39,10 @@ class MetricVerifier(desbordante.Algorithm)
 
 Currently, unused parameters are ignored, so you can pass all of them to both stages if you don't know which one belongs where. In the future, you may be given warnings when a parameter is not used.
 
-[!NOTE]
-There is a long-standing terminology error in the project, where algorithm parameters are called "options". If you see "Option" in internal code, it refers to an algorithm parameter.
+---
+
+> [!NOTE]
+> There is a long-standing terminology error in the project, where algorithm parameters are called "options". If you see "Option" in internal code, it refers to an algorithm parameter.
 
 # Generic algorithm usage sequence
 
